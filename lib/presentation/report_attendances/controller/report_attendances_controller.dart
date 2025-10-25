@@ -50,9 +50,19 @@ class ReportAttendancesController extends GetxController {
     }
   }
 
+  Future<void> refreshHistory() async {
+    isLoading.value = true;
+    histories.clear();
+    filteredHistories.clear();
+    await loadHistory();
+    isLoading.value = false;
+    // update();
+  }
+
   Future<void> loadHistory() async {
     try {
       var response = await AttendanceService().getAttendancesUser();
+
       if (response.data['data'] != null) {
         histories
             .assignAll(List<Map<String, dynamic>>.from(response.data['data']));

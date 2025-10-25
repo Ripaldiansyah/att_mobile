@@ -47,12 +47,14 @@ class DashboardController extends GetxController {
     if (result == true) {
       snackbarSuccess(message: "Check-in berhasil");
       isLoading.value = true;
+
       getDashboard();
     } else {
       {
         snackbarDanger(message: result ?? "Check-in gagal");
       }
     }
+    Get.find<ReportAttendancesController>().refreshHistory();
   }
 
   Future<void> checkOut() async {
@@ -63,12 +65,14 @@ class DashboardController extends GetxController {
     if (result == true) {
       snackbarSuccess(message: "Check-Out berhasil");
       isLoading.value = true;
+      // Get.find<ReportAttendancesController>().loadHistory();
       getDashboard();
     } else {
       {
         snackbarDanger(message: result ?? "Check-Out gagal");
       }
     }
+    Get.find<ReportAttendancesController>().refreshHistory();
   }
 
   Future getDashboard() async {
